@@ -51,9 +51,13 @@ class Research:
         
     # Отправка сообщения в телеграмм
     def telega(self, success: bool): 
-        from config import TOKEN, MY_ID       # Ошибка из за циклического импорта
+        from config import TOKEN, MY_ID       # Ошибка из за циклического импорта, ниипу как исправить...
         webhook_url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
         
+        if not TOKEN or not MY_ID:
+            logging.error("ФЭИЛ! Токен или chat_id для Telegram не заданы")
+            return
+                
         message = "The report has been successfully created" if success else "The report hasn't been created due to an error"
         
         try:

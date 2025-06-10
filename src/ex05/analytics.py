@@ -8,9 +8,8 @@ class Research:
     def __init__(self, name_path):
         self.name_path = name_path
 
-    def file_reader(self) -> list:
-        #Отлавливает ошибки, считывает файл, возвращает список списков нулей и единиц
-        has_hadder = True
+    def file_reader(self, has_header = True) -> list:
+        #Отлавливает ошибки, считывает файл, возвращает список списков нулей и единиц        
         try:        
             with open(self.name_path, "r", encoding="utf-8") as file:
                 all_lines = file.readlines()
@@ -18,23 +17,20 @@ class Research:
             raise Exception(f"Файл {self.name_path} не найден")
         except PermissionError:
             raise Exception(f"Нет доступа к фалй {self.name_path}")
-        
-        with open(self.name_path, "r", encoding="utf-8") as file:
-            all_lines = file.readlines()
 
         if len(all_lines) < 1:
             raise Exception("пустой файл")
         
         header = all_lines[0].strip().split(',')
         if len(header) !=2 or header != ['head','tail']:
-            has_hadder = False 
+            has_header = False 
         
         for i in all_lines[1:]:
             body = i.strip().split(',')
             if len(body) != 2 or body not in [['0','1'],['1','0']]:
                 raise Exception("Тело файла не соответствует стандарту")
 
-        if has_hadder == True:
+        if has_header == True:
             return [list(map(int, i.strip().split(","))) for i in all_lines[1:]]
         else:
             return [list(map(int, i.strip().split(","))) for i in all_lines]
@@ -77,13 +73,12 @@ class Analytics(Research.Calculations):
     #Запись в файл который сами создаем
     
     def save_file_txt(self, data, name, formats):
-        #gen = next(Research.Analytics.generator())           
-        if os.path.exists(name):                
+        #gen = next(Research.Analytics.generator()) 
+        try:
             with open(f"{name}.{formats}", "w", encoding="utf-8") as f:
-                f.write(str(data))                    
-        else:
-            with open(f"{name}_{randint(1,100000)}.{formats}", "w", encoding="utf-8") as f: #заменил гену на рандинт -_-
                 f.write(str(data))
+        except IOError as e:
+            raise Exception(f"Ошибка: запись в файл: {e}")
 
          
 #-----------------------------------------------------------------------------------------------------
