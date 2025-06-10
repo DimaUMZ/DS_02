@@ -8,7 +8,7 @@ class Research:
     def __init__(self, name_path):
         self.name_path = name_path
         
-    def reading_file_and_print(self):
+    def file_reader(self):
         
         if not os.path.isfile(self.name_path):
             raise Exception("Ошибка, нет файла")
@@ -43,7 +43,7 @@ def main():
     object_classa = Research(name_path)    
     
     try:
-        file_reading_text = object_classa.reading_file_and_print()
+        file_reading_text = object_classa.file_reader()
         print(''.join(file_reading_text))
     except Exception as error:
         print(f'Ошибка: {error}')

@@ -1,6 +1,6 @@
 NUM_OF_STEPS = 3 # koli4estvo randomnih broskov
 name = 'data.csv' # nazvanie c4itivaemogo file
-name_file_write = 'lal'
+name_file_write = 'Report'
 format_file = 'txt'
 
 
